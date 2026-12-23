@@ -1,0 +1,2861 @@
+{
+  "dataset": {
+    "name": "UCI Online Retail",
+    "doi": "10.24432/C5BW33",
+    "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "license": "CC BY 4.0",
+    "rows": 541909,
+    "creator": "Daqing Chen"
+  },
+  "profile": {
+    "rows": 541909,
+    "columns": 8,
+    "rules": [
+      {
+        "id": "invoice_present",
+        "dimension": "Completeness",
+        "severity": "critical",
+        "kind": "required",
+        "column": "InvoiceNo",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 0,
+        "score": 100.0,
+        "status": "pass"
+      },
+      {
+        "id": "customer_present",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "kind": "required",
+        "column": "CustomerID",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 135080,
+        "score": 75.0733056657114,
+        "status": "exception"
+      },
+      {
+        "id": "description_present",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "kind": "required",
+        "column": "Description",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 1454,
+        "score": 99.73168926886248,
+        "status": "exception"
+      },
+      {
+        "id": "stock_present",
+        "dimension": "Completeness",
+        "severity": "high",
+        "kind": "required",
+        "column": "StockCode",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 0,
+        "score": 100.0,
+        "status": "pass"
+      },
+      {
+        "id": "country_present",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "kind": "required",
+        "column": "Country",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 0,
+        "score": 100.0,
+        "status": "pass"
+      },
+      {
+        "id": "invoice_format",
+        "dimension": "Validity",
+        "severity": "high",
+        "kind": "regex",
+        "column": "InvoiceNo",
+        "pattern": "[Cc]?\\d{6}",
+        "weight": 1.0,
+        "evaluated": 541909,
+        "failures": 3,
+        "score": 99.9994464015176,
+        "status": "exception"
+      },
+      {
+        "id": "nonnegative_price",
+        "dimension": "Validity",
+        "severity": "high",
+        "kind": "min",
+        "column": "UnitPrice",
+        "value": 0,
+        "weight": 1.1,
+        "evaluated": 541909,
+        "failures": 2,
+        "score": 99.99963093434506,
+        "status": "exception"
+      },
+      {
+        "id": "quantity_nonzero",
+        "dimension": "Validity",
+        "severity": "medium",
+        "kind": "nonzero",
+        "column": "Quantity",
+        "weight": 1.0,
+        "evaluated": 541909,
+        "failures": 0,
+        "score": 100.0,
+        "status": "pass"
+      },
+      {
+        "id": "valid_date",
+        "dimension": "Validity",
+        "severity": "high",
+        "kind": "datetime",
+        "column": "InvoiceDate",
+        "weight": 1.0,
+        "evaluated": 541909,
+        "failures": 0,
+        "score": 100.0,
+        "status": "pass"
+      },
+      {
+        "id": "duplicate_row",
+        "dimension": "Uniqueness",
+        "severity": "medium",
+        "kind": "duplicate",
+        "weight": 1.2,
+        "evaluated": 541909,
+        "failures": 5268,
+        "score": 99.02788106490205,
+        "status": "exception"
+      },
+      {
+        "id": "sale_quantity_sign",
+        "dimension": "Consistency",
+        "severity": "high",
+        "kind": "sale_positive",
+        "weight": 1.1,
+        "evaluated": 541909,
+        "failures": 1336,
+        "score": 99.75346414250363,
+        "status": "exception"
+      }
+    ],
+    "score": 97.44575017624376,
+    "flagged_rows": 140305,
+    "elapsed_ms": 1751.33
+  },
+  "monthly": [
+    {
+      "month": "2010-12",
+      "rows": 42481,
+      "score": 96.28217092878715,
+      "flagged_rows": 16127
+    },
+    {
+      "month": "2011-01",
+      "rows": 35147,
+      "score": 96.2322301632682,
+      "flagged_rows": 13477
+    },
+    {
+      "month": "2011-02",
+      "rows": 27707,
+      "score": 97.31720294277562,
+      "flagged_rows": 7569
+    },
+    {
+      "month": "2011-03",
+      "rows": 36748,
+      "score": 97.49220497406925,
+      "flagged_rows": 9232
+    },
+    {
+      "month": "2011-04",
+      "rows": 29916,
+      "score": 97.62900637915195,
+      "flagged_rows": 6928
+    },
+    {
+      "month": "2011-05",
+      "rows": 37030,
+      "score": 97.74849076163183,
+      "flagged_rows": 8369
+    },
+    {
+      "month": "2011-06",
+      "rows": 36874,
+      "score": 97.50884441699458,
+      "flagged_rows": 9298
+    },
+    {
+      "month": "2011-07",
+      "rows": 39518,
+      "score": 96.93175751678699,
+      "flagged_rows": 12262
+    },
+    {
+      "month": "2011-08",
+      "rows": 35284,
+      "score": 97.81290797985747,
+      "flagged_rows": 7840
+    },
+    {
+      "month": "2011-09",
+      "rows": 50226,
+      "score": 98.08134971862665,
+      "flagged_rows": 9767
+    },
+    {
+      "month": "2011-10",
+      "rows": 60742,
+      "score": 98.23826528065293,
+      "flagged_rows": 10814
+    },
+    {
+      "month": "2011-11",
+      "rows": 84711,
+      "score": 97.63732744462101,
+      "flagged_rows": 20479
+    },
+    {
+      "month": "2011-12",
+      "rows": 25525,
+      "score": 96.89659094499386,
+      "flagged_rows": 8143
+    }
+  ],
+  "volume": {
+    "daily_checks": 360,
+    "flagged_days": 18,
+    "series": [
+      {
+        "date": "2010-12-15",
+        "volume": 1349,
+        "baseline": 2465.0,
+        "robust_z": -1.872,
+        "flag": false
+      },
+      {
+        "date": "2010-12-16",
+        "volume": 1790,
+        "baseline": 2242.5,
+        "robust_z": -0.524,
+        "flag": false
+      },
+      {
+        "date": "2010-12-17",
+        "volume": 3115,
+        "baseline": 2242.5,
+        "robust_z": 1.011,
+        "flag": false
+      },
+      {
+        "date": "2010-12-18",
+        "volume": 0,
+        "baseline": 2465.0,
+        "robust_z": -2.897,
+        "flag": false
+      },
+      {
+        "date": "2010-12-19",
+        "volume": 522,
+        "baseline": 2465.0,
+        "robust_z": -2.283,
+        "flag": false
+      },
+      {
+        "date": "2010-12-20",
+        "volume": 1763,
+        "baseline": 2185.0,
+        "robust_z": -0.377,
+        "flag": false
+      },
+      {
+        "date": "2010-12-21",
+        "volume": 1586,
+        "baseline": 1938.5,
+        "robust_z": -0.311,
+        "flag": false
+      },
+      {
+        "date": "2010-12-22",
+        "volume": 291,
+        "baseline": 1776.5,
+        "robust_z": -1.455,
+        "flag": false
+      },
+      {
+        "date": "2010-12-23",
+        "volume": 963,
+        "baseline": 1674.5,
+        "robust_z": -0.567,
+        "flag": false
+      },
+      {
+        "date": "2010-12-24",
+        "volume": 0,
+        "baseline": 1518.5,
+        "robust_z": -1.537,
+        "flag": false
+      },
+      {
+        "date": "2010-12-25",
+        "volume": 0,
+        "baseline": 1400.0,
+        "robust_z": -1.207,
+        "flag": false
+      },
+      {
+        "date": "2010-12-26",
+        "volume": 0,
+        "baseline": 1400.0,
+        "robust_z": -1.207,
+        "flag": false
+      },
+      {
+        "date": "2010-12-27",
+        "volume": 0,
+        "baseline": 1156.0,
+        "robust_z": -0.868,
+        "flag": false
+      },
+      {
+        "date": "2010-12-28",
+        "volume": 0,
+        "baseline": 742.5,
+        "robust_z": -0.674,
+        "flag": false
+      },
+      {
+        "date": "2010-12-29",
+        "volume": 0,
+        "baseline": 406.5,
+        "robust_z": -0.674,
+        "flag": false
+      },
+      {
+        "date": "2010-12-30",
+        "volume": 0,
+        "baseline": 145.5,
+        "robust_z": -0.674,
+        "flag": false
+      },
+      {
+        "date": "2010-12-31",
+        "volume": 0,
+        "baseline": 0.0,
+        "robust_z": 0.0,
+        "flag": false
+      },
+      {
+        "date": "2011-01-01",
+        "volume": 0,
+        "baseline": 0.0,
+        "robust_z": 0.0,
+        "flag": false
+      },
+      {
+        "date": "2011-01-02",
+        "volume": 0,
+        "baseline": 0.0,
+        "robust_z": 0.0,
+        "flag": false
+      },
+      {
+        "date": "2011-01-03",
+        "volume": 0,
+        "baseline": 0.0,
+        "robust_z": 0.0,
+        "flag": false
+      },
+      {
+        "date": "2011-01-04",
+        "volume": 1184,
+        "baseline": 0.0,
+        "robust_z": 1184.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-05",
+        "volume": 1743,
+        "baseline": 0.0,
+        "robust_z": 1743.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-06",
+        "volume": 1832,
+        "baseline": 0.0,
+        "robust_z": 1832.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-07",
+        "volume": 1794,
+        "baseline": 0.0,
+        "robust_z": 1794.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-08",
+        "volume": 0,
+        "baseline": 0.0,
+        "robust_z": 0.0,
+        "flag": false
+      },
+      {
+        "date": "2011-01-09",
+        "volume": 1117,
+        "baseline": 0.0,
+        "robust_z": 1117.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-10",
+        "volume": 1976,
+        "baseline": 0.0,
+        "robust_z": 1976.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-11",
+        "volume": 1454,
+        "baseline": 0.0,
+        "robust_z": 1454.0,
+        "flag": true
+      },
+      {
+        "date": "2011-01-12",
+        "volume": 1809,
+        "baseline": 558.5,
+        "robust_z": 1.51,
+        "flag": false
+      },
+      {
+        "date": "2011-01-13",
+        "volume": 1445,
+        "baseline": 1150.5,
+        "robust_z": 0.264,
+        "flag": false
+      },
+      {
+        "date": "2011-01-14",
+        "volume": 1510,
+        "baseline": 1314.5,
+        "robust_z": 0.261,
+        "flag": false
+      },
+      {
+        "date": "2011-01-15",
+        "volume": 0,
+        "baseline": 1449.5,
+        "robust_z": -2.777,
+        "flag": false
+      },
+      {
+        "date": "2011-01-16",
+        "volume": 646,
+        "baseline": 1449.5,
+        "robust_z": -1.54,
+        "flag": false
+      },
+      {
+        "date": "2011-01-17",
+        "volume": 2557,
+        "baseline": 1449.5,
+        "robust_z": 2.122,
+        "flag": false
+      },
+      {
+        "date": "2011-01-18",
+        "volume": 1447,
+        "baseline": 1482.0,
+        "robust_z": -0.07,
+        "flag": false
+      },
+      {
+        "date": "2011-01-19",
+        "volume": 1416,
+        "baseline": 1482.0,
+        "robust_z": -0.132,
+        "flag": false
+      },
+      {
+        "date": "2011-01-20",
+        "volume": 1502,
+        "baseline": 1450.5,
+        "robust_z": 0.099,
+        "flag": false
+      },
+      {
+        "date": "2011-01-21",
+        "volume": 1594,
+        "baseline": 1450.5,
+        "robust_z": 0.286,
+        "flag": false
+      },
+      {
+        "date": "2011-01-22",
+        "volume": 0,
+        "baseline": 1450.5,
+        "robust_z": -4.102,
+        "flag": true
+      },
+      {
+        "date": "2011-01-23",
+        "volume": 879,
+        "baseline": 1450.5,
+        "robust_z": -1.616,
+        "flag": false
+      },
+      {
+        "date": "2011-01-24",
+        "volume": 1485,
+        "baseline": 1450.5,
+        "robust_z": 0.093,
+        "flag": false
+      },
+      {
+        "date": "2011-01-25",
+        "volume": 1654,
+        "baseline": 1450.5,
+        "robust_z": 1.352,
+        "flag": false
+      },
+      {
+        "date": "2011-01-26",
+        "volume": 1289,
+        "baseline": 1466.0,
+        "robust_z": -0.756,
+        "flag": false
+      },
+      {
+        "date": "2011-01-27",
+        "volume": 1575,
+        "baseline": 1446.0,
+        "robust_z": 0.571,
+        "flag": false
+      },
+      {
+        "date": "2011-01-28",
+        "volume": 1008,
+        "baseline": 1466.0,
+        "robust_z": -2.026,
+        "flag": false
+      },
+      {
+        "date": "2011-01-29",
+        "volume": 0,
+        "baseline": 1431.5,
+        "robust_z": -5.016,
+        "flag": true
+      },
+      {
+        "date": "2011-01-30",
+        "volume": 722,
+        "baseline": 1431.5,
+        "robust_z": -2.486,
+        "flag": false
+      },
+      {
+        "date": "2011-01-31",
+        "volume": 1509,
+        "baseline": 1431.5,
+        "robust_z": 0.272,
+        "flag": false
+      },
+      {
+        "date": "2011-02-01",
+        "volume": 1574,
+        "baseline": 1431.5,
+        "robust_z": 0.628,
+        "flag": false
+      },
+      {
+        "date": "2011-02-02",
+        "volume": 1411,
+        "baseline": 1450.5,
+        "robust_z": -0.175,
+        "flag": false
+      },
+      {
+        "date": "2011-02-03",
+        "volume": 989,
+        "baseline": 1448.0,
+        "robust_z": -2.03,
+        "flag": false
+      },
+      {
+        "date": "2011-02-04",
+        "volume": 1232,
+        "baseline": 1350.0,
+        "robust_z": -0.29,
+        "flag": false
+      },
+      {
+        "date": "2011-02-05",
+        "volume": 0,
+        "baseline": 1260.5,
+        "robust_z": -2.907,
+        "flag": false
+      },
+      {
+        "date": "2011-02-06",
+        "volume": 279,
+        "baseline": 1260.5,
+        "robust_z": -2.263,
+        "flag": false
+      },
+      {
+        "date": "2011-02-07",
+        "volume": 1261,
+        "baseline": 1260.5,
+        "robust_z": 0.001,
+        "flag": false
+      },
+      {
+        "date": "2011-02-08",
+        "volume": 1228,
+        "baseline": 1246.5,
+        "robust_z": -0.042,
+        "flag": false
+      },
+      {
+        "date": "2011-02-09",
+        "volume": 879,
+        "baseline": 1230.0,
+        "robust_z": -0.911,
+        "flag": false
+      },
+      {
+        "date": "2011-02-10",
+        "volume": 785,
+        "baseline": 1118.0,
+        "robust_z": -0.657,
+        "flag": false
+      },
+      {
+        "date": "2011-02-11",
+        "volume": 957,
+        "baseline": 998.5,
+        "robust_z": -0.104,
+        "flag": false
+      },
+      {
+        "date": "2011-02-12",
+        "volume": 0,
+        "baseline": 973.0,
+        "robust_z": -2.4,
+        "flag": false
+      },
+      {
+        "date": "2011-02-13",
+        "volume": 624,
+        "baseline": 973.0,
+        "robust_z": -0.861,
+        "flag": false
+      },
+      {
+        "date": "2011-02-14",
+        "volume": 1108,
+        "baseline": 973.0,
+        "robust_z": 0.286,
+        "flag": false
+      },
+      {
+        "date": "2011-02-15",
+        "volume": 1335,
+        "baseline": 973.0,
+        "robust_z": 0.893,
+        "flag": false
+      },
+      {
+        "date": "2011-02-16",
+        "volume": 1191,
+        "baseline": 973.0,
+        "robust_z": 0.538,
+        "flag": false
+      },
+      {
+        "date": "2011-02-17",
+        "volume": 1719,
+        "baseline": 973.0,
+        "robust_z": 1.958,
+        "flag": false
+      },
+      {
+        "date": "2011-02-18",
+        "volume": 854,
+        "baseline": 1032.5,
+        "robust_z": -0.506,
+        "flag": false
+      },
+      {
+        "date": "2011-02-19",
+        "volume": 0,
+        "baseline": 918.0,
+        "robust_z": -2.05,
+        "flag": false
+      },
+      {
+        "date": "2011-02-20",
+        "volume": 864,
+        "baseline": 918.0,
+        "robust_z": -0.121,
+        "flag": false
+      },
+      {
+        "date": "2011-02-21",
+        "volume": 1425,
+        "baseline": 918.0,
+        "robust_z": 1.206,
+        "flag": false
+      },
+      {
+        "date": "2011-02-22",
+        "volume": 1593,
+        "baseline": 918.0,
+        "robust_z": 1.606,
+        "flag": false
+      },
+      {
+        "date": "2011-02-23",
+        "volume": 1578,
+        "baseline": 918.0,
+        "robust_z": 1.57,
+        "flag": false
+      },
+      {
+        "date": "2011-02-24",
+        "volume": 1294,
+        "baseline": 1032.5,
+        "robust_z": 0.508,
+        "flag": false
+      },
+      {
+        "date": "2011-02-25",
+        "volume": 978,
+        "baseline": 1149.5,
+        "robust_z": -0.398,
+        "flag": false
+      },
+      {
+        "date": "2011-02-26",
+        "volume": 0,
+        "baseline": 1149.5,
+        "robust_z": -2.669,
+        "flag": false
+      },
+      {
+        "date": "2011-02-27",
+        "volume": 812,
+        "baseline": 1149.5,
+        "robust_z": -0.784,
+        "flag": false
+      },
+      {
+        "date": "2011-02-28",
+        "volume": 1737,
+        "baseline": 1149.5,
+        "robust_z": 1.364,
+        "flag": false
+      },
+      {
+        "date": "2011-03-01",
+        "volume": 1361,
+        "baseline": 1242.5,
+        "robust_z": 0.219,
+        "flag": false
+      },
+      {
+        "date": "2011-03-02",
+        "volume": 935,
+        "baseline": 1242.5,
+        "robust_z": -0.569,
+        "flag": false
+      },
+      {
+        "date": "2011-03-03",
+        "volume": 1389,
+        "baseline": 1136.0,
+        "robust_z": 0.557,
+        "flag": false
+      },
+      {
+        "date": "2011-03-04",
+        "volume": 1107,
+        "baseline": 1136.0,
+        "robust_z": -0.069,
+        "flag": false
+      },
+      {
+        "date": "2011-03-05",
+        "volume": 0,
+        "baseline": 1200.5,
+        "robust_z": -2.69,
+        "flag": false
+      },
+      {
+        "date": "2011-03-06",
+        "volume": 844,
+        "baseline": 1200.5,
+        "robust_z": -0.799,
+        "flag": false
+      },
+      {
+        "date": "2011-03-07",
+        "volume": 1971,
+        "baseline": 1200.5,
+        "robust_z": 1.671,
+        "flag": false
+      },
+      {
+        "date": "2011-03-08",
+        "volume": 1600,
+        "baseline": 1200.5,
+        "robust_z": 0.734,
+        "flag": false
+      },
+      {
+        "date": "2011-03-09",
+        "volume": 1277,
+        "baseline": 1200.5,
+        "robust_z": 0.141,
+        "flag": false
+      },
+      {
+        "date": "2011-03-10",
+        "volume": 1131,
+        "baseline": 1192.0,
+        "robust_z": -0.136,
+        "flag": false
+      },
+      {
+        "date": "2011-03-11",
+        "volume": 959,
+        "baseline": 1119.0,
+        "robust_z": -0.396,
+        "flag": false
+      },
+      {
+        "date": "2011-03-12",
+        "volume": 0,
+        "baseline": 1119.0,
+        "robust_z": -2.77,
+        "flag": false
+      },
+      {
+        "date": "2011-03-13",
+        "volume": 537,
+        "baseline": 1119.0,
+        "robust_z": -1.441,
+        "flag": false
+      },
+      {
+        "date": "2011-03-14",
+        "volume": 1111,
+        "baseline": 1119.0,
+        "robust_z": -0.02,
+        "flag": false
+      },
+      {
+        "date": "2011-03-15",
+        "volume": 1292,
+        "baseline": 1109.0,
+        "robust_z": 0.477,
+        "flag": false
+      },
+      {
+        "date": "2011-03-16",
+        "volume": 874,
+        "baseline": 1109.0,
+        "robust_z": -0.708,
+        "flag": false
+      },
+      {
+        "date": "2011-03-17",
+        "volume": 2074,
+        "baseline": 1109.0,
+        "robust_z": 2.604,
+        "flag": false
+      },
+      {
+        "date": "2011-03-18",
+        "volume": 1379,
+        "baseline": 1109.0,
+        "robust_z": 0.728,
+        "flag": false
+      },
+      {
+        "date": "2011-03-19",
+        "volume": 0,
+        "baseline": 1121.0,
+        "robust_z": -2.827,
+        "flag": false
+      },
+      {
+        "date": "2011-03-20",
+        "volume": 1453,
+        "baseline": 1121.0,
+        "robust_z": 0.837,
+        "flag": false
+      },
+      {
+        "date": "2011-03-21",
+        "volume": 1068,
+        "baseline": 1204.0,
+        "robust_z": -0.317,
+        "flag": false
+      },
+      {
+        "date": "2011-03-22",
+        "volume": 2384,
+        "baseline": 1121.0,
+        "robust_z": 3.374,
+        "flag": false
+      },
+      {
+        "date": "2011-03-23",
+        "volume": 1319,
+        "baseline": 1121.0,
+        "robust_z": 0.529,
+        "flag": false
+      },
+      {
+        "date": "2011-03-24",
+        "volume": 1577,
+        "baseline": 1121.0,
+        "robust_z": 1.218,
+        "flag": false
+      },
+      {
+        "date": "2011-03-25",
+        "volume": 1386,
+        "baseline": 1201.5,
+        "robust_z": 0.43,
+        "flag": false
+      },
+      {
+        "date": "2011-03-26",
+        "volume": 0,
+        "baseline": 1305.5,
+        "robust_z": -3.46,
+        "flag": false
+      },
+      {
+        "date": "2011-03-27",
+        "volume": 737,
+        "baseline": 1305.5,
+        "robust_z": -1.507,
+        "flag": false
+      },
+      {
+        "date": "2011-03-28",
+        "volume": 1672,
+        "baseline": 1305.5,
+        "robust_z": 0.971,
+        "flag": false
+      },
+      {
+        "date": "2011-03-29",
+        "volume": 1983,
+        "baseline": 1349.0,
+        "robust_z": 1.416,
+        "flag": false
+      },
+      {
+        "date": "2011-03-30",
+        "volume": 1590,
+        "baseline": 1382.5,
+        "robust_z": 0.34,
+        "flag": false
+      },
+      {
+        "date": "2011-03-31",
+        "volume": 1738,
+        "baseline": 1419.5,
+        "robust_z": 0.711,
+        "flag": false
+      },
+      {
+        "date": "2011-04-01",
+        "volume": 1261,
+        "baseline": 1419.5,
+        "robust_z": -0.374,
+        "flag": false
+      },
+      {
+        "date": "2011-04-02",
+        "volume": 0,
+        "baseline": 1419.5,
+        "robust_z": -3.354,
+        "flag": false
+      },
+      {
+        "date": "2011-04-03",
+        "volume": 731,
+        "baseline": 1419.5,
+        "robust_z": -1.627,
+        "flag": false
+      },
+      {
+        "date": "2011-04-04",
+        "volume": 1705,
+        "baseline": 1352.5,
+        "robust_z": 0.674,
+        "flag": false
+      },
+      {
+        "date": "2011-04-05",
+        "volume": 1215,
+        "baseline": 1481.5,
+        "robust_z": -0.749,
+        "flag": false
+      },
+      {
+        "date": "2011-04-06",
+        "volume": 1122,
+        "baseline": 1352.5,
+        "robust_z": -0.463,
+        "flag": false
+      },
+      {
+        "date": "2011-04-07",
+        "volume": 1527,
+        "baseline": 1323.5,
+        "robust_z": 0.376,
+        "flag": false
+      },
+      {
+        "date": "2011-04-08",
+        "volume": 1441,
+        "baseline": 1323.5,
+        "robust_z": 0.217,
+        "flag": false
+      },
+      {
+        "date": "2011-04-09",
+        "volume": 0,
+        "baseline": 1351.0,
+        "robust_z": -2.7,
+        "flag": false
+      },
+      {
+        "date": "2011-04-10",
+        "volume": 940,
+        "baseline": 1351.0,
+        "robust_z": -0.821,
+        "flag": false
+      },
+      {
+        "date": "2011-04-11",
+        "volume": 1259,
+        "baseline": 1351.0,
+        "robust_z": -0.184,
+        "flag": false
+      },
+      {
+        "date": "2011-04-12",
+        "volume": 1152,
+        "baseline": 1260.0,
+        "robust_z": -0.224,
+        "flag": false
+      },
+      {
+        "date": "2011-04-13",
+        "volume": 1052,
+        "baseline": 1237.0,
+        "robust_z": -0.425,
+        "flag": false
+      },
+      {
+        "date": "2011-04-14",
+        "volume": 1608,
+        "baseline": 1183.5,
+        "robust_z": 1.143,
+        "flag": false
+      },
+      {
+        "date": "2011-04-15",
+        "volume": 1483,
+        "baseline": 1183.5,
+        "robust_z": 0.806,
+        "flag": false
+      },
+      {
+        "date": "2011-04-16",
+        "volume": 0,
+        "baseline": 1183.5,
+        "robust_z": -2.866,
+        "flag": false
+      },
+      {
+        "date": "2011-04-17",
+        "volume": 968,
+        "baseline": 1183.5,
+        "robust_z": -0.522,
+        "flag": false
+      },
+      {
+        "date": "2011-04-18",
+        "volume": 3208,
+        "baseline": 1183.5,
+        "robust_z": 5.451,
+        "flag": true
+      },
+      {
+        "date": "2011-04-19",
+        "volume": 1887,
+        "baseline": 1183.5,
+        "robust_z": 1.894,
+        "flag": false
+      },
+      {
+        "date": "2011-04-20",
+        "volume": 1025,
+        "baseline": 1205.5,
+        "robust_z": -0.448,
+        "flag": false
+      },
+      {
+        "date": "2011-04-21",
+        "volume": 1930,
+        "baseline": 1205.5,
+        "robust_z": 1.8,
+        "flag": false
+      },
+      {
+        "date": "2011-04-22",
+        "volume": 0,
+        "baseline": 1205.5,
+        "robust_z": -2.995,
+        "flag": false
+      },
+      {
+        "date": "2011-04-23",
+        "volume": 0,
+        "baseline": 1102.0,
+        "robust_z": -1.676,
+        "flag": false
+      },
+      {
+        "date": "2011-04-24",
+        "volume": 0,
+        "baseline": 1102.0,
+        "robust_z": -1.676,
+        "flag": false
+      },
+      {
+        "date": "2011-04-25",
+        "volume": 0,
+        "baseline": 1102.0,
+        "robust_z": -1.151,
+        "flag": false
+      },
+      {
+        "date": "2011-04-26",
+        "volume": 1903,
+        "baseline": 1038.5,
+        "robust_z": 0.67,
+        "flag": false
+      },
+      {
+        "date": "2011-04-27",
+        "volume": 1307,
+        "baseline": 1038.5,
+        "robust_z": 0.206,
+        "flag": false
+      },
+      {
+        "date": "2011-04-28",
+        "volume": 1192,
+        "baseline": 1166.0,
+        "robust_z": 0.023,
+        "flag": false
+      },
+      {
+        "date": "2011-04-29",
+        "volume": 0,
+        "baseline": 1108.5,
+        "robust_z": -0.925,
+        "flag": false
+      },
+      {
+        "date": "2011-04-30",
+        "volume": 0,
+        "baseline": 996.5,
+        "robust_z": -0.697,
+        "flag": false
+      },
+      {
+        "date": "2011-05-01",
+        "volume": 452,
+        "baseline": 996.5,
+        "robust_z": -0.381,
+        "flag": false
+      },
+      {
+        "date": "2011-05-02",
+        "volume": 0,
+        "baseline": 738.5,
+        "robust_z": -0.674,
+        "flag": false
+      },
+      {
+        "date": "2011-05-03",
+        "volume": 1449,
+        "baseline": 226.0,
+        "robust_z": 3.65,
+        "flag": false
+      },
+      {
+        "date": "2011-05-04",
+        "volume": 1161,
+        "baseline": 226.0,
+        "robust_z": 2.79,
+        "flag": false
+      },
+      {
+        "date": "2011-05-05",
+        "volume": 1838,
+        "baseline": 226.0,
+        "robust_z": 4.811,
+        "flag": true
+      },
+      {
+        "date": "2011-05-06",
+        "volume": 2051,
+        "baseline": 226.0,
+        "robust_z": 5.447,
+        "flag": true
+      },
+      {
+        "date": "2011-05-07",
+        "volume": 0,
+        "baseline": 806.5,
+        "robust_z": -0.674,
+        "flag": false
+      },
+      {
+        "date": "2011-05-08",
+        "volume": 1506,
+        "baseline": 806.5,
+        "robust_z": 0.585,
+        "flag": false
+      },
+      {
+        "date": "2011-05-09",
+        "volume": 1766,
+        "baseline": 1176.5,
+        "robust_z": 0.548,
+        "flag": false
+      },
+      {
+        "date": "2011-05-10",
+        "volume": 2586,
+        "baseline": 1249.5,
+        "robust_z": 1.452,
+        "flag": false
+      },
+      {
+        "date": "2011-05-11",
+        "volume": 1701,
+        "baseline": 1249.5,
+        "robust_z": 0.439,
+        "flag": false
+      },
+      {
+        "date": "2011-05-12",
+        "volume": 1965,
+        "baseline": 1320.5,
+        "robust_z": 0.697,
+        "flag": false
+      },
+      {
+        "date": "2011-05-13",
+        "volume": 1425,
+        "baseline": 1477.5,
+        "robust_z": -0.067,
+        "flag": false
+      },
+      {
+        "date": "2011-05-14",
+        "volume": 0,
+        "baseline": 1477.5,
+        "robust_z": -2.35,
+        "flag": false
+      },
+      {
+        "date": "2011-05-15",
+        "volume": 809,
+        "baseline": 1477.5,
+        "robust_z": -1.063,
+        "flag": false
+      },
+      {
+        "date": "2011-05-16",
+        "volume": 1609,
+        "baseline": 1477.5,
+        "robust_z": 0.209,
+        "flag": false
+      },
+      {
+        "date": "2011-05-17",
+        "volume": 1932,
+        "baseline": 1557.5,
+        "robust_z": 0.746,
+        "flag": false
+      },
+      {
+        "date": "2011-05-18",
+        "volume": 1366,
+        "baseline": 1655.0,
+        "robust_z": -0.664,
+        "flag": false
+      },
+      {
+        "date": "2011-05-19",
+        "volume": 1949,
+        "baseline": 1655.0,
+        "robust_z": 0.701,
+        "flag": false
+      },
+      {
+        "date": "2011-05-20",
+        "volume": 1129,
+        "baseline": 1655.0,
+        "robust_z": -1.217,
+        "flag": false
+      },
+      {
+        "date": "2011-05-21",
+        "volume": 0,
+        "baseline": 1557.5,
+        "robust_z": -2.743,
+        "flag": false
+      },
+      {
+        "date": "2011-05-22",
+        "volume": 1564,
+        "baseline": 1557.5,
+        "robust_z": 0.011,
+        "flag": false
+      },
+      {
+        "date": "2011-05-23",
+        "volume": 1646,
+        "baseline": 1586.5,
+        "robust_z": 0.113,
+        "flag": false
+      },
+      {
+        "date": "2011-05-24",
+        "volume": 1750,
+        "baseline": 1586.5,
+        "robust_z": 0.312,
+        "flag": false
+      },
+      {
+        "date": "2011-05-25",
+        "volume": 1322,
+        "baseline": 1586.5,
+        "robust_z": -0.63,
+        "flag": false
+      },
+      {
+        "date": "2011-05-26",
+        "volume": 971,
+        "baseline": 1494.5,
+        "robust_z": -1.137,
+        "flag": false
+      },
+      {
+        "date": "2011-05-27",
+        "volume": 1170,
+        "baseline": 1395.5,
+        "robust_z": -0.49,
+        "flag": false
+      },
+      {
+        "date": "2011-05-28",
+        "volume": 0,
+        "baseline": 1344.0,
+        "robust_z": -2.686,
+        "flag": false
+      },
+      {
+        "date": "2011-05-29",
+        "volume": 632,
+        "baseline": 1344.0,
+        "robust_z": -1.423,
+        "flag": false
+      },
+      {
+        "date": "2011-05-30",
+        "volume": 0,
+        "baseline": 1344.0,
+        "robust_z": -2.686,
+        "flag": false
+      },
+      {
+        "date": "2011-05-31",
+        "volume": 1281,
+        "baseline": 1246.0,
+        "robust_z": 0.052,
+        "flag": false
+      },
+      {
+        "date": "2011-06-01",
+        "volume": 1456,
+        "baseline": 1225.5,
+        "robust_z": 0.41,
+        "flag": false
+      },
+      {
+        "date": "2011-06-02",
+        "volume": 1588,
+        "baseline": 1225.5,
+        "robust_z": 0.644,
+        "flag": false
+      },
+      {
+        "date": "2011-06-03",
+        "volume": 858,
+        "baseline": 1225.5,
+        "robust_z": -0.707,
+        "flag": false
+      },
+      {
+        "date": "2011-06-04",
+        "volume": 0,
+        "baseline": 1225.5,
+        "robust_z": -2.265,
+        "flag": false
+      },
+      {
+        "date": "2011-06-05",
+        "volume": 1561,
+        "baseline": 1225.5,
+        "robust_z": 0.62,
+        "flag": false
+      },
+      {
+        "date": "2011-06-06",
+        "volume": 1229,
+        "baseline": 1225.5,
+        "robust_z": 0.006,
+        "flag": false
+      },
+      {
+        "date": "2011-06-07",
+        "volume": 1926,
+        "baseline": 1199.5,
+        "robust_z": 1.394,
+        "flag": false
+      },
+      {
+        "date": "2011-06-08",
+        "volume": 2327,
+        "baseline": 1199.5,
+        "robust_z": 2.164,
+        "flag": false
+      },
+      {
+        "date": "2011-06-09",
+        "volume": 1850,
+        "baseline": 1199.5,
+        "robust_z": 1.17,
+        "flag": false
+      },
+      {
+        "date": "2011-06-10",
+        "volume": 1067,
+        "baseline": 1255.0,
+        "robust_z": -0.256,
+        "flag": false
+      },
+      {
+        "date": "2011-06-11",
+        "volume": 0,
+        "baseline": 1255.0,
+        "robust_z": -1.707,
+        "flag": false
+      },
+      {
+        "date": "2011-06-12",
+        "volume": 1075,
+        "baseline": 1255.0,
+        "robust_z": -0.245,
+        "flag": false
+      },
+      {
+        "date": "2011-06-13",
+        "volume": 1472,
+        "baseline": 1255.0,
+        "robust_z": 0.401,
+        "flag": false
+      },
+      {
+        "date": "2011-06-14",
+        "volume": 1587,
+        "baseline": 1368.5,
+        "robust_z": 0.495,
+        "flag": false
+      },
+      {
+        "date": "2011-06-15",
+        "volume": 1718,
+        "baseline": 1464.0,
+        "robust_z": 0.442,
+        "flag": false
+      },
+      {
+        "date": "2011-06-16",
+        "volume": 1534,
+        "baseline": 1516.5,
+        "robust_z": 0.032,
+        "flag": false
+      },
+      {
+        "date": "2011-06-17",
+        "volume": 961,
+        "baseline": 1503.0,
+        "robust_z": -0.95,
+        "flag": false
+      },
+      {
+        "date": "2011-06-18",
+        "volume": 0,
+        "baseline": 1503.0,
+        "robust_z": -2.633,
+        "flag": false
+      },
+      {
+        "date": "2011-06-19",
+        "volume": 1167,
+        "baseline": 1503.0,
+        "robust_z": -0.589,
+        "flag": false
+      },
+      {
+        "date": "2011-06-20",
+        "volume": 2020,
+        "baseline": 1350.5,
+        "robust_z": 1.387,
+        "flag": false
+      },
+      {
+        "date": "2011-06-21",
+        "volume": 1538,
+        "baseline": 1503.0,
+        "robust_z": 0.055,
+        "flag": false
+      },
+      {
+        "date": "2011-06-22",
+        "volume": 1017,
+        "baseline": 1503.0,
+        "robust_z": -0.846,
+        "flag": false
+      },
+      {
+        "date": "2011-06-23",
+        "volume": 1973,
+        "baseline": 1319.5,
+        "robust_z": 1.547,
+        "flag": false
+      },
+      {
+        "date": "2011-06-24",
+        "volume": 1039,
+        "baseline": 1319.5,
+        "robust_z": -0.664,
+        "flag": false
+      },
+      {
+        "date": "2011-06-25",
+        "volume": 0,
+        "baseline": 1319.5,
+        "robust_z": -3.053,
+        "flag": false
+      },
+      {
+        "date": "2011-06-26",
+        "volume": 708,
+        "baseline": 1319.5,
+        "robust_z": -1.415,
+        "flag": false
+      },
+      {
+        "date": "2011-06-27",
+        "volume": 1182,
+        "baseline": 1319.5,
+        "robust_z": -0.281,
+        "flag": false
+      },
+      {
+        "date": "2011-06-28",
+        "volume": 1043,
+        "baseline": 1174.5,
+        "robust_z": -0.229,
+        "flag": false
+      },
+      {
+        "date": "2011-06-29",
+        "volume": 1358,
+        "baseline": 1105.0,
+        "robust_z": 0.413,
+        "flag": false
+      },
+      {
+        "date": "2011-06-30",
+        "volume": 1620,
+        "baseline": 1105.0,
+        "robust_z": 1.069,
+        "flag": false
+      },
+      {
+        "date": "2011-07-01",
+        "volume": 1027,
+        "baseline": 1105.0,
+        "robust_z": -0.162,
+        "flag": false
+      },
+      {
+        "date": "2011-07-02",
+        "volume": 0,
+        "baseline": 1105.0,
+        "robust_z": -2.293,
+        "flag": false
+      },
+      {
+        "date": "2011-07-03",
+        "volume": 602,
+        "baseline": 1105.0,
+        "robust_z": -1.044,
+        "flag": false
+      },
+      {
+        "date": "2011-07-04",
+        "volume": 2200,
+        "baseline": 1041.0,
+        "robust_z": 2.025,
+        "flag": false
+      },
+      {
+        "date": "2011-07-05",
+        "volume": 2202,
+        "baseline": 1041.0,
+        "robust_z": 2.029,
+        "flag": false
+      },
+      {
+        "date": "2011-07-06",
+        "volume": 1816,
+        "baseline": 1041.0,
+        "robust_z": 1.354,
+        "flag": false
+      },
+      {
+        "date": "2011-07-07",
+        "volume": 1940,
+        "baseline": 1112.5,
+        "robust_z": 1.097,
+        "flag": false
+      },
+      {
+        "date": "2011-07-08",
+        "volume": 1630,
+        "baseline": 1112.5,
+        "robust_z": 0.686,
+        "flag": false
+      },
+      {
+        "date": "2011-07-09",
+        "volume": 0,
+        "baseline": 1270.0,
+        "robust_z": -1.546,
+        "flag": false
+      },
+      {
+        "date": "2011-07-10",
+        "volume": 820,
+        "baseline": 1270.0,
+        "robust_z": -0.548,
+        "flag": false
+      },
+      {
+        "date": "2011-07-11",
+        "volume": 1515,
+        "baseline": 1270.0,
+        "robust_z": 0.332,
+        "flag": false
+      },
+      {
+        "date": "2011-07-12",
+        "volume": 1667,
+        "baseline": 1436.5,
+        "robust_z": 0.341,
+        "flag": false
+      },
+      {
+        "date": "2011-07-13",
+        "volume": 1618,
+        "baseline": 1567.5,
+        "robust_z": 0.075,
+        "flag": false
+      },
+      {
+        "date": "2011-07-14",
+        "volume": 1734,
+        "baseline": 1619.0,
+        "robust_z": 0.172,
+        "flag": false
+      },
+      {
+        "date": "2011-07-15",
+        "volume": 1136,
+        "baseline": 1624.0,
+        "robust_z": -0.738,
+        "flag": false
+      },
+      {
+        "date": "2011-07-16",
+        "volume": 0,
+        "baseline": 1624.0,
+        "robust_z": -2.725,
+        "flag": false
+      },
+      {
+        "date": "2011-07-17",
+        "volume": 1248,
+        "baseline": 1624.0,
+        "robust_z": -0.631,
+        "flag": false
+      },
+      {
+        "date": "2011-07-18",
+        "volume": 2234,
+        "baseline": 1624.0,
+        "robust_z": 1.189,
+        "flag": false
+      },
+      {
+        "date": "2011-07-19",
+        "volume": 1667,
+        "baseline": 1624.0,
+        "robust_z": 0.084,
+        "flag": false
+      },
+      {
+        "date": "2011-07-20",
+        "volume": 2015,
+        "baseline": 1624.0,
+        "robust_z": 1.038,
+        "flag": false
+      },
+      {
+        "date": "2011-07-21",
+        "volume": 1570,
+        "baseline": 1624.0,
+        "robust_z": -0.105,
+        "flag": false
+      },
+      {
+        "date": "2011-07-22",
+        "volume": 1301,
+        "baseline": 1594.0,
+        "robust_z": -0.813,
+        "flag": false
+      },
+      {
+        "date": "2011-07-23",
+        "volume": 0,
+        "baseline": 1542.5,
+        "robust_z": -3.882,
+        "flag": false
+      },
+      {
+        "date": "2011-07-24",
+        "volume": 1125,
+        "baseline": 1542.5,
+        "robust_z": -1.051,
+        "flag": false
+      },
+      {
+        "date": "2011-07-25",
+        "volume": 1946,
+        "baseline": 1542.5,
+        "robust_z": 1.016,
+        "flag": false
+      },
+      {
+        "date": "2011-07-26",
+        "volume": 1279,
+        "baseline": 1594.0,
+        "robust_z": -0.609,
+        "flag": false
+      },
+      {
+        "date": "2011-07-27",
+        "volume": 1259,
+        "baseline": 1435.5,
+        "robust_z": -0.398,
+        "flag": false
+      },
+      {
+        "date": "2011-07-28",
+        "volume": 1565,
+        "baseline": 1290.0,
+        "robust_z": 0.565,
+        "flag": false
+      },
+      {
+        "date": "2011-07-29",
+        "volume": 1131,
+        "baseline": 1290.0,
+        "robust_z": -0.386,
+        "flag": false
+      },
+      {
+        "date": "2011-07-30",
+        "volume": 0,
+        "baseline": 1290.0,
+        "robust_z": -3.135,
+        "flag": false
+      },
+      {
+        "date": "2011-07-31",
+        "volume": 1271,
+        "baseline": 1290.0,
+        "robust_z": -0.046,
+        "flag": false
+      },
+      {
+        "date": "2011-08-01",
+        "volume": 1200,
+        "baseline": 1290.0,
+        "robust_z": -0.219,
+        "flag": false
+      },
+      {
+        "date": "2011-08-02",
+        "volume": 1369,
+        "baseline": 1275.0,
+        "robust_z": 0.288,
+        "flag": false
+      },
+      {
+        "date": "2011-08-03",
+        "volume": 1560,
+        "baseline": 1275.0,
+        "robust_z": 1.308,
+        "flag": false
+      },
+      {
+        "date": "2011-08-04",
+        "volume": 1839,
+        "baseline": 1275.0,
+        "robust_z": 2.588,
+        "flag": false
+      },
+      {
+        "date": "2011-08-05",
+        "volume": 1455,
+        "baseline": 1275.0,
+        "robust_z": 0.826,
+        "flag": false
+      },
+      {
+        "date": "2011-08-06",
+        "volume": 0,
+        "baseline": 1275.0,
+        "robust_z": -5.212,
+        "flag": true
+      },
+      {
+        "date": "2011-08-07",
+        "volume": 541,
+        "baseline": 1275.0,
+        "robust_z": -3.0,
+        "flag": false
+      },
+      {
+        "date": "2011-08-08",
+        "volume": 1490,
+        "baseline": 1275.0,
+        "robust_z": 0.624,
+        "flag": false
+      },
+      {
+        "date": "2011-08-09",
+        "volume": 1119,
+        "baseline": 1275.0,
+        "robust_z": -0.533,
+        "flag": false
+      },
+      {
+        "date": "2011-08-10",
+        "volume": 1376,
+        "baseline": 1265.0,
+        "robust_z": 0.361,
+        "flag": false
+      },
+      {
+        "date": "2011-08-11",
+        "volume": 1984,
+        "baseline": 1320.0,
+        "robust_z": 2.297,
+        "flag": false
+      },
+      {
+        "date": "2011-08-12",
+        "volume": 1122,
+        "baseline": 1320.0,
+        "robust_z": -0.685,
+        "flag": false
+      },
+      {
+        "date": "2011-08-13",
+        "volume": 0,
+        "baseline": 1320.0,
+        "robust_z": -4.463,
+        "flag": true
+      },
+      {
+        "date": "2011-08-14",
+        "volume": 557,
+        "baseline": 1320.0,
+        "robust_z": -2.58,
+        "flag": false
+      },
+      {
+        "date": "2011-08-15",
+        "volume": 926,
+        "baseline": 1284.5,
+        "robust_z": -1.005,
+        "flag": false
+      },
+      {
+        "date": "2011-08-16",
+        "volume": 1035,
+        "baseline": 1245.5,
+        "robust_z": -0.448,
+        "flag": false
+      },
+      {
+        "date": "2011-08-17",
+        "volume": 1666,
+        "baseline": 1120.5,
+        "robust_z": 0.91,
+        "flag": false
+      },
+      {
+        "date": "2011-08-18",
+        "volume": 1539,
+        "baseline": 1120.5,
+        "robust_z": 0.617,
+        "flag": false
+      },
+      {
+        "date": "2011-08-19",
+        "volume": 819,
+        "baseline": 1120.5,
+        "robust_z": -0.516,
+        "flag": false
+      },
+      {
+        "date": "2011-08-20",
+        "volume": 0,
+        "baseline": 1077.0,
+        "robust_z": -1.66,
+        "flag": false
+      },
+      {
+        "date": "2011-08-21",
+        "volume": 1070,
+        "baseline": 1077.0,
+        "robust_z": -0.011,
+        "flag": false
+      },
+      {
+        "date": "2011-08-22",
+        "volume": 1272,
+        "baseline": 1094.5,
+        "robust_z": 0.354,
+        "flag": false
+      },
+      {
+        "date": "2011-08-23",
+        "volume": 1458,
+        "baseline": 1094.5,
+        "robust_z": 0.88,
+        "flag": false
+      },
+      {
+        "date": "2011-08-24",
+        "volume": 1876,
+        "baseline": 1096.0,
+        "robust_z": 1.639,
+        "flag": false
+      },
+      {
+        "date": "2011-08-25",
+        "volume": 1342,
+        "baseline": 1096.0,
+        "robust_z": 0.412,
+        "flag": false
+      },
+      {
+        "date": "2011-08-26",
+        "volume": 929,
+        "baseline": 1096.0,
+        "robust_z": -0.353,
+        "flag": false
+      },
+      {
+        "date": "2011-08-27",
+        "volume": 0,
+        "baseline": 1052.5,
+        "robust_z": -2.043,
+        "flag": false
+      },
+      {
+        "date": "2011-08-28",
+        "volume": 1200,
+        "baseline": 1052.5,
+        "robust_z": 0.286,
+        "flag": false
+      },
+      {
+        "date": "2011-08-29",
+        "volume": 0,
+        "baseline": 1135.0,
+        "robust_z": -2.916,
+        "flag": false
+      },
+      {
+        "date": "2011-08-30",
+        "volume": 3235,
+        "baseline": 1135.0,
+        "robust_z": 4.433,
+        "flag": true
+      },
+      {
+        "date": "2011-08-31",
+        "volume": 1305,
+        "baseline": 1236.0,
+        "robust_z": 0.129,
+        "flag": false
+      },
+      {
+        "date": "2011-09-01",
+        "volume": 1405,
+        "baseline": 1236.0,
+        "robust_z": 0.374,
+        "flag": false
+      },
+      {
+        "date": "2011-09-02",
+        "volume": 2376,
+        "baseline": 1236.0,
+        "robust_z": 2.907,
+        "flag": false
+      },
+      {
+        "date": "2011-09-03",
+        "volume": 0,
+        "baseline": 1288.5,
+        "robust_z": -3.007,
+        "flag": false
+      },
+      {
+        "date": "2011-09-04",
+        "volume": 1343,
+        "baseline": 1288.5,
+        "robust_z": 0.127,
+        "flag": false
+      },
+      {
+        "date": "2011-09-05",
+        "volume": 1587,
+        "baseline": 1323.5,
+        "robust_z": 0.672,
+        "flag": false
+      },
+      {
+        "date": "2011-09-06",
+        "volume": 1140,
+        "baseline": 1342.5,
+        "robust_z": -0.415,
+        "flag": false
+      },
+      {
+        "date": "2011-09-07",
+        "volume": 2112,
+        "baseline": 1323.5,
+        "robust_z": 1.617,
+        "flag": false
+      },
+      {
+        "date": "2011-09-08",
+        "volume": 1779,
+        "baseline": 1323.5,
+        "robust_z": 0.934,
+        "flag": false
+      },
+      {
+        "date": "2011-09-09",
+        "volume": 1607,
+        "baseline": 1324.0,
+        "robust_z": 0.449,
+        "flag": false
+      },
+      {
+        "date": "2011-09-10",
+        "volume": 0,
+        "baseline": 1374.0,
+        "robust_z": -2.901,
+        "flag": false
+      },
+      {
+        "date": "2011-09-11",
+        "volume": 2032,
+        "baseline": 1374.0,
+        "robust_z": 1.389,
+        "flag": false
+      },
+      {
+        "date": "2011-09-12",
+        "volume": 1702,
+        "baseline": 1496.0,
+        "robust_z": 0.312,
+        "flag": false
+      },
+      {
+        "date": "2011-09-13",
+        "volume": 2438,
+        "baseline": 1597.0,
+        "robust_z": 1.561,
+        "flag": false
+      },
+      {
+        "date": "2011-09-14",
+        "volume": 1376,
+        "baseline": 1597.0,
+        "robust_z": -0.41,
+        "flag": false
+      },
+      {
+        "date": "2011-09-15",
+        "volume": 2197,
+        "baseline": 1597.0,
+        "robust_z": 1.175,
+        "flag": false
+      },
+      {
+        "date": "2011-09-16",
+        "volume": 1475,
+        "baseline": 1654.5,
+        "robust_z": -0.29,
+        "flag": false
+      },
+      {
+        "date": "2011-09-17",
+        "volume": 0,
+        "baseline": 1597.0,
+        "robust_z": -3.127,
+        "flag": false
+      },
+      {
+        "date": "2011-09-18",
+        "volume": 1274,
+        "baseline": 1597.0,
+        "robust_z": -0.632,
+        "flag": false
+      },
+      {
+        "date": "2011-09-19",
+        "volume": 1436,
+        "baseline": 1597.0,
+        "robust_z": -0.287,
+        "flag": false
+      },
+      {
+        "date": "2011-09-20",
+        "volume": 1718,
+        "baseline": 1541.0,
+        "robust_z": 0.357,
+        "flag": false
+      },
+      {
+        "date": "2011-09-21",
+        "volume": 3129,
+        "baseline": 1654.5,
+        "robust_z": 3.032,
+        "flag": false
+      },
+      {
+        "date": "2011-09-22",
+        "volume": 2748,
+        "baseline": 1654.5,
+        "robust_z": 2.249,
+        "flag": false
+      },
+      {
+        "date": "2011-09-23",
+        "volume": 2642,
+        "baseline": 1654.5,
+        "robust_z": 1.757,
+        "flag": false
+      },
+      {
+        "date": "2011-09-24",
+        "volume": 0,
+        "baseline": 1710.0,
+        "robust_z": -2.499,
+        "flag": false
+      },
+      {
+        "date": "2011-09-25",
+        "volume": 1987,
+        "baseline": 1710.0,
+        "robust_z": 0.405,
+        "flag": false
+      },
+      {
+        "date": "2011-09-26",
+        "volume": 1554,
+        "baseline": 1710.0,
+        "robust_z": -0.228,
+        "flag": false
+      },
+      {
+        "date": "2011-09-27",
+        "volume": 1897,
+        "baseline": 1636.0,
+        "robust_z": 0.381,
+        "flag": false
+      },
+      {
+        "date": "2011-09-28",
+        "volume": 2877,
+        "baseline": 1636.0,
+        "robust_z": 2.348,
+        "flag": false
+      },
+      {
+        "date": "2011-09-29",
+        "volume": 2508,
+        "baseline": 1807.5,
+        "robust_z": 1.024,
+        "flag": false
+      },
+      {
+        "date": "2011-09-30",
+        "volume": 1887,
+        "baseline": 1807.5,
+        "robust_z": 0.087,
+        "flag": false
+      },
+      {
+        "date": "2011-10-01",
+        "volume": 0,
+        "baseline": 1892.0,
+        "robust_z": -2.068,
+        "flag": false
+      },
+      {
+        "date": "2011-10-02",
+        "volume": 1429,
+        "baseline": 1892.0,
+        "robust_z": -0.506,
+        "flag": false
+      },
+      {
+        "date": "2011-10-03",
+        "volume": 2296,
+        "baseline": 1892.0,
+        "robust_z": 0.505,
+        "flag": false
+      },
+      {
+        "date": "2011-10-04",
+        "volume": 2797,
+        "baseline": 1942.0,
+        "robust_z": 1.069,
+        "flag": false
+      },
+      {
+        "date": "2011-10-05",
+        "volume": 2447,
+        "baseline": 2141.5,
+        "robust_z": 0.345,
+        "flag": false
+      },
+      {
+        "date": "2011-10-06",
+        "volume": 3189,
+        "baseline": 2141.5,
+        "robust_z": 1.299,
+        "flag": false
+      },
+      {
+        "date": "2011-10-07",
+        "volume": 2426,
+        "baseline": 2141.5,
+        "robust_z": 0.353,
+        "flag": false
+      },
+      {
+        "date": "2011-10-08",
+        "volume": 0,
+        "baseline": 2141.5,
+        "robust_z": -3.028,
+        "flag": false
+      },
+      {
+        "date": "2011-10-09",
+        "volume": 1292,
+        "baseline": 2141.5,
+        "robust_z": -1.201,
+        "flag": false
+      },
+      {
+        "date": "2011-10-10",
+        "volume": 3232,
+        "baseline": 2096.5,
+        "robust_z": 1.266,
+        "flag": false
+      },
+      {
+        "date": "2011-10-11",
+        "volume": 2467,
+        "baseline": 2361.0,
+        "robust_z": 0.144,
+        "flag": false
+      },
+      {
+        "date": "2011-10-12",
+        "volume": 2193,
+        "baseline": 2436.5,
+        "robust_z": -0.332,
+        "flag": false
+      },
+      {
+        "date": "2011-10-13",
+        "volume": 2358,
+        "baseline": 2361.0,
+        "robust_z": -0.004,
+        "flag": false
+      },
+      {
+        "date": "2011-10-14",
+        "volume": 1810,
+        "baseline": 2327.0,
+        "robust_z": -0.766,
+        "flag": false
+      },
+      {
+        "date": "2011-10-15",
+        "volume": 0,
+        "baseline": 2327.0,
+        "robust_z": -3.18,
+        "flag": false
+      },
+      {
+        "date": "2011-10-16",
+        "volume": 1254,
+        "baseline": 2327.0,
+        "robust_z": -1.467,
+        "flag": false
+      },
+      {
+        "date": "2011-10-17",
+        "volume": 2944,
+        "baseline": 2327.0,
+        "robust_z": 0.843,
+        "flag": false
+      },
+      {
+        "date": "2011-10-18",
+        "volume": 2908,
+        "baseline": 2392.0,
+        "robust_z": 0.614,
+        "flag": false
+      },
+      {
+        "date": "2011-10-19",
+        "volume": 2318,
+        "baseline": 2392.0,
+        "robust_z": -0.088,
+        "flag": false
+      },
+      {
+        "date": "2011-10-20",
+        "volume": 2350,
+        "baseline": 2338.0,
+        "robust_z": 0.014,
+        "flag": false
+      },
+      {
+        "date": "2011-10-21",
+        "volume": 1404,
+        "baseline": 2334.0,
+        "robust_z": -1.143,
+        "flag": false
+      },
+      {
+        "date": "2011-10-22",
+        "volume": 0,
+        "baseline": 2255.5,
+        "robust_z": -2.269,
+        "flag": false
+      },
+      {
+        "date": "2011-10-23",
+        "volume": 1728,
+        "baseline": 2255.5,
+        "robust_z": -0.531,
+        "flag": false
+      },
+      {
+        "date": "2011-10-24",
+        "volume": 2976,
+        "baseline": 2255.5,
+        "robust_z": 0.824,
+        "flag": false
+      },
+      {
+        "date": "2011-10-25",
+        "volume": 2492,
+        "baseline": 2255.5,
+        "robust_z": 0.27,
+        "flag": false
+      },
+      {
+        "date": "2011-10-26",
+        "volume": 1930,
+        "baseline": 2255.5,
+        "robust_z": -0.372,
+        "flag": false
+      },
+      {
+        "date": "2011-10-27",
+        "volume": 2540,
+        "baseline": 2124.0,
+        "robust_z": 0.503,
+        "flag": false
+      },
+      {
+        "date": "2011-10-28",
+        "volume": 1641,
+        "baseline": 2124.0,
+        "robust_z": -0.574,
+        "flag": false
+      },
+      {
+        "date": "2011-10-29",
+        "volume": 0,
+        "baseline": 2124.0,
+        "robust_z": -2.382,
+        "flag": false
+      },
+      {
+        "date": "2011-10-30",
+        "volume": 2907,
+        "baseline": 2124.0,
+        "robust_z": 0.878,
+        "flag": false
+      },
+      {
+        "date": "2011-10-31",
+        "volume": 3414,
+        "baseline": 2334.0,
+        "robust_z": 1.235,
+        "flag": false
+      },
+      {
+        "date": "2011-11-01",
+        "volume": 1786,
+        "baseline": 2334.0,
+        "robust_z": -0.626,
+        "flag": false
+      },
+      {
+        "date": "2011-11-02",
+        "volume": 2632,
+        "baseline": 2124.0,
+        "robust_z": 0.762,
+        "flag": false
+      },
+      {
+        "date": "2011-11-03",
+        "volume": 2419,
+        "baseline": 2140.0,
+        "robust_z": 0.38,
+        "flag": false
+      },
+      {
+        "date": "2011-11-04",
+        "volume": 3011,
+        "baseline": 2174.5,
+        "robust_z": 1.139,
+        "flag": false
+      },
+      {
+        "date": "2011-11-05",
+        "volume": 0,
+        "baseline": 2455.5,
+        "robust_z": -3.064,
+        "flag": false
+      },
+      {
+        "date": "2011-11-06",
+        "volume": 3437,
+        "baseline": 2455.5,
+        "robust_z": 1.225,
+        "flag": false
+      },
+      {
+        "date": "2011-11-07",
+        "volume": 2099,
+        "baseline": 2516.0,
+        "robust_z": -0.52,
+        "flag": false
+      },
+      {
+        "date": "2011-11-08",
+        "volume": 4070,
+        "baseline": 2455.5,
+        "robust_z": 2.015,
+        "flag": false
+      },
+      {
+        "date": "2011-11-09",
+        "volume": 2716,
+        "baseline": 2479.5,
+        "robust_z": 0.257,
+        "flag": false
+      },
+      {
+        "date": "2011-11-10",
+        "volume": 3275,
+        "baseline": 2586.0,
+        "robust_z": 0.722,
+        "flag": false
+      },
+      {
+        "date": "2011-11-11",
+        "volume": 4089,
+        "baseline": 2674.0,
+        "robust_z": 1.423,
+        "flag": false
+      },
+      {
+        "date": "2011-11-12",
+        "volume": 0,
+        "baseline": 2811.5,
+        "robust_z": -3.088,
+        "flag": false
+      },
+      {
+        "date": "2011-11-13",
+        "volume": 3018,
+        "baseline": 2811.5,
+        "robust_z": 0.227,
+        "flag": false
+      },
+      {
+        "date": "2011-11-14",
+        "volume": 3597,
+        "baseline": 2863.5,
+        "robust_z": 0.88,
+        "flag": false
+      },
+      {
+        "date": "2011-11-15",
+        "volume": 3445,
+        "baseline": 2863.5,
+        "robust_z": 0.6,
+        "flag": false
+      },
+      {
+        "date": "2011-11-16",
+        "volume": 4195,
+        "baseline": 3014.5,
+        "robust_z": 1.572,
+        "flag": false
+      },
+      {
+        "date": "2011-11-17",
+        "volume": 3621,
+        "baseline": 3146.5,
+        "robust_z": 0.543,
+        "flag": false
+      },
+      {
+        "date": "2011-11-18",
+        "volume": 2920,
+        "baseline": 3356.0,
+        "robust_z": -0.597,
+        "flag": false
+      },
+      {
+        "date": "2011-11-19",
+        "volume": 0,
+        "baseline": 3356.0,
+        "robust_z": -4.207,
+        "flag": true
+      },
+      {
+        "date": "2011-11-20",
+        "volume": 3334,
+        "baseline": 3356.0,
+        "robust_z": -0.028,
+        "flag": false
+      },
+      {
+        "date": "2011-11-21",
+        "volume": 2930,
+        "baseline": 3304.5,
+        "robust_z": -0.519,
+        "flag": false
+      },
+      {
+        "date": "2011-11-22",
+        "volume": 3967,
+        "baseline": 3304.5,
+        "robust_z": 1.177,
+        "flag": false
+      },
+      {
+        "date": "2011-11-23",
+        "volume": 3619,
+        "baseline": 3304.5,
+        "robust_z": 0.559,
+        "flag": false
+      },
+      {
+        "date": "2011-11-24",
+        "volume": 3766,
+        "baseline": 3389.5,
+        "robust_z": 0.611,
+        "flag": false
+      },
+      {
+        "date": "2011-11-25",
+        "volume": 3125,
+        "baseline": 3521.0,
+        "robust_z": -0.563,
+        "flag": false
+      },
+      {
+        "date": "2011-11-26",
+        "volume": 0,
+        "baseline": 3389.5,
+        "robust_z": -6.113,
+        "flag": true
+      },
+      {
+        "date": "2011-11-27",
+        "volume": 2543,
+        "baseline": 3389.5,
+        "robust_z": -1.527,
+        "flag": false
+      },
+      {
+        "date": "2011-11-28",
+        "volume": 3330,
+        "baseline": 3389.5,
+        "robust_z": -0.096,
+        "flag": false
+      },
+      {
+        "date": "2011-11-29",
+        "volume": 4313,
+        "baseline": 3332.0,
+        "robust_z": 1.626,
+        "flag": false
+      },
+      {
+        "date": "2011-11-30",
+        "volume": 3454,
+        "baseline": 3332.0,
+        "robust_z": 0.195,
+        "flag": false
+      },
+      {
+        "date": "2011-12-01",
+        "volume": 2901,
+        "baseline": 3332.0,
+        "robust_z": -0.714,
+        "flag": false
+      },
+      {
+        "date": "2011-12-02",
+        "volume": 2880,
+        "baseline": 3227.5,
+        "robust_z": -0.653,
+        "flag": false
+      },
+      {
+        "date": "2011-12-03",
+        "volume": 0,
+        "baseline": 3227.5,
+        "robust_z": -5.892,
+        "flag": true
+      },
+      {
+        "date": "2011-12-04",
+        "volume": 2038,
+        "baseline": 3227.5,
+        "robust_z": -2.171,
+        "flag": false
+      },
+      {
+        "date": "2011-12-05",
+        "volume": 5331,
+        "baseline": 3027.5,
+        "robust_z": 2.888,
+        "flag": false
+      },
+      {
+        "date": "2011-12-06",
+        "volume": 3365,
+        "baseline": 3227.5,
+        "robust_z": 0.152,
+        "flag": false
+      },
+      {
+        "date": "2011-12-07",
+        "volume": 2438,
+        "baseline": 3227.5,
+        "robust_z": -1.145,
+        "flag": false
+      },
+      {
+        "date": "2011-12-08",
+        "volume": 4940,
+        "baseline": 3013.0,
+        "robust_z": 2.488,
+        "flag": false
+      },
+      {
+        "date": "2011-12-09",
+        "volume": 1632,
+        "baseline": 3013.0,
+        "robust_z": -1.783,
+        "flag": false
+      }
+    ],
+    "injected_days": 8,
+    "detected_injected_days": 5
+  },
+  "controlled": {
+    "rows": 5100,
+    "injected": 1100,
+    "true_positive": 1097,
+    "false_positive": 0,
+    "false_negative": 3,
+    "precision": 1.0,
+    "recall": 0.9972727272727273,
+    "per_rule": [
+      {
+        "rule": "invoice_present",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "customer_present",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "description_present",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "stock_present",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "country_present",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "invoice_format",
+        "injected": 100,
+        "detected": 100,
+        "precision": 0.5,
+        "recall": 1.0,
+        "extra_flags": 100
+      },
+      {
+        "rule": "nonnegative_price",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "quantity_nonzero",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "valid_date",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      },
+      {
+        "rule": "sale_quantity_sign",
+        "injected": 100,
+        "detected": 97,
+        "precision": 0.9897959183673469,
+        "recall": 0.97,
+        "extra_flags": 1
+      },
+      {
+        "rule": "duplicate_row",
+        "injected": 100,
+        "detected": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "extra_flags": 0
+      }
+    ]
+  },
+  "runtime_seconds": 45.43,
+  "limitations": "Raw flags are policy exceptions, not labeled defects. Controlled injection is a synthetic test of rule detection; per-rule overlaps can flag legitimate consequences. Volume test is injected spikes and drops, not naturally labeled anomalies."
+}
